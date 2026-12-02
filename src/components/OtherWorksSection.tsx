@@ -16,6 +16,7 @@ import {
 
 export const OtherWorksSection: React.FC = () => {
   const { t, language } = useLanguage();
+  const tr = (pt: string, en: string, de: string) => (language === 'pt' ? pt : language === 'de' ? de : en);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [inspectItem, setInspectItem] = useState<{
@@ -76,7 +77,7 @@ export const OtherWorksSection: React.FC = () => {
                 className={`group/thumb relative shrink-0 rounded-lg overflow-hidden border border-[#E3DED7] dark:border-[#364C59] bg-[#F7F5F1] dark:bg-[#1B2933] cursor-pointer ${
                   isTrade ? 'w-24 h-18 sm:w-28 sm:h-20' : 'w-16 h-12 sm:w-18 sm:h-14'
                 }`}
-                title={language === 'pt' ? 'Clique para ampliar captura' : 'Click to enlarge screenshot'}
+                title={tr('Clique para ampliar captura', 'Click to enlarge screenshot', 'Zum Vergrößern klicken')}
               >
                 <img
                   src={item.imageSrc}
@@ -86,7 +87,7 @@ export const OtherWorksSection: React.FC = () => {
                 />
                 {item.gallery && item.gallery.length > 1 && (
                   <span className="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-[#1B2933]/85 text-[9px] font-mono font-bold text-white border border-white/15">
-                    {item.gallery.length} {language === 'pt' ? 'telas' : 'views'}
+                    {item.gallery.length} {tr('telas', 'views', 'Ansichten')}
                   </span>
                 )}
                 <div className="absolute inset-0 bg-[#223747]/20 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center">
@@ -208,10 +209,10 @@ export const OtherWorksSection: React.FC = () => {
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-[#5B7382] dark:text-[#9EB3BF]">
-                    {language === 'pt' ? 'Telas da Aplicação' : 'Application Screens'}
+                    {tr('Telas da Aplicação', 'Application Screens', 'Anwendungsansichten')}
                   </span>
                   <span className="text-[10px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
-                    {language === 'pt' ? 'Clique para ampliar' : 'Click to enlarge'}
+                    {tr('Clique para ampliar', 'Click to enlarge', 'Zum Vergrößern klicken')}
                   </span>
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -327,8 +328,8 @@ export const OtherWorksSection: React.FC = () => {
                   >
                     <Layers className="w-3.5 h-3.5" />
                     <span>
-                      {language === 'pt' ? 'Ver captura:' : 'View screenshot:'}{' '}
-                      {item.imageCaption || (language === 'pt' ? 'Principal' : 'Primary')}
+                      {tr('Ver captura:', 'View screenshot:', 'Screenshot ansehen:')}{' '}
+                      {item.imageCaption || tr('Principal', 'Primary', 'Primär')}
                     </span>
                   </button>
                 )}
@@ -339,15 +340,15 @@ export const OtherWorksSection: React.FC = () => {
                       setInspectItem({
                         item,
                         activeImage: item.secondaryImageSrc!,
-                        caption: item.secondaryImageCaption || (language === 'pt' ? 'Secundária' : 'Secondary')
+                        caption: item.secondaryImageCaption || tr('Complementar', 'Secondary', 'Sekundär')
                       })
                     }
                     className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D96B27] dark:text-[#F28C38] hover:underline"
                   >
                     <Layers className="w-3.5 h-3.5" />
                     <span>
-                      {language === 'pt' ? 'Ver captura:' : 'View screenshot:'}{' '}
-                      {item.secondaryImageCaption || (language === 'pt' ? 'Complementar' : 'Secondary')}
+                      {tr('Ver captura:', 'View screenshot:', 'Screenshot ansehen:')}{' '}
+                      {item.secondaryImageCaption || tr('Complementar', 'Secondary', 'Sekundär')}
                     </span>
                   </button>
                 )}
@@ -376,13 +377,9 @@ export const OtherWorksSection: React.FC = () => {
         </div>
         <span className="text-[11px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
           {items.length}{' '}
-          {language === 'pt'
-            ? items.length === 1
-              ? 'utilitário'
-              : 'registros'
-            : items.length === 1
-            ? 'utility'
-            : 'items'}
+          {items.length === 1
+            ? tr('utilitário', 'utility', 'Hilfsprogramm')
+            : tr('registros', 'items', 'Einträge')}
         </span>
       </div>
 
@@ -396,7 +393,7 @@ export const OtherWorksSection: React.FC = () => {
         <div className="space-y-2.5">
           <div className="flex items-center gap-2 px-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#5B7382] dark:text-[#9EB3BF]">
-              {language === 'pt' ? 'Scripts & Utilitários Menores' : 'Smaller Scripts & Utilities'}
+              {tr('Scripts & Utilitários Menores', 'Smaller Scripts & Utilities', 'Kleinere Skripte & Hilfsprogramme')}
             </span>
             <span className="h-px flex-1 bg-[#E3DED7] dark:bg-[#364C59]/70" />
           </div>
@@ -468,7 +465,7 @@ export const OtherWorksSection: React.FC = () => {
                         setInspectItem({
                           ...inspectItem,
                           activeImage: inspectItem.item.imageSrc!,
-                          caption: inspectItem.item.imageCaption || (language === 'pt' ? 'Principal' : 'Primary')
+                          caption: inspectItem.item.imageCaption || tr('Principal', 'Primary', 'Primär')
                         })
                       }
                       className={`px-3 py-1 rounded-md text-xs font-mono font-semibold transition-colors ${
@@ -477,7 +474,7 @@ export const OtherWorksSection: React.FC = () => {
                           : 'bg-[#F7F5F1] dark:bg-[#1B2933] text-[#5B7382] dark:text-[#9EB3BF]'
                       }`}
                     >
-                      {language === 'pt' ? '1. Principal' : '1. Primary'}
+                      {tr('1. Principal', '1. Primary', '1. Primär')}
                     </button>
                     <button
                       type="button"
@@ -487,7 +484,7 @@ export const OtherWorksSection: React.FC = () => {
                           activeImage: inspectItem.item.secondaryImageSrc!,
                           caption:
                             inspectItem.item.secondaryImageCaption ||
-                            (language === 'pt' ? 'Complementar' : 'Secondary')
+                            tr('Complementar', 'Secondary', 'Sekundär')
                         })
                       }
                       className={`px-3 py-1 rounded-md text-xs font-mono font-semibold transition-colors ${
@@ -496,7 +493,7 @@ export const OtherWorksSection: React.FC = () => {
                           : 'bg-[#F7F5F1] dark:bg-[#1B2933] text-[#5B7382] dark:text-[#9EB3BF]'
                       }`}
                     >
-                      {language === 'pt' ? '2. Complementar' : '2. Secondary'}
+                      {tr('2. Complementar', '2. Secondary', '2. Sekundär')}
                     </button>
                   </div>
                 )
@@ -517,7 +514,7 @@ export const OtherWorksSection: React.FC = () => {
                   {inspectItem.caption}
                 </span>
                 <span className="text-[#5B7382] dark:text-[#9EB3BF] shrink-0">
-                  {language === 'pt' ? 'Registro autoral' : 'Project record'}
+                  {tr('Registro autoral', 'Project record', 'Projektaufzeichnung')}
                 </span>
               </div>
 

@@ -92,7 +92,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       {PERSONAL_INFO.shortName}
                     </span>
                     <span className="block text-[11px] text-[#5B7382] dark:text-[#9EB3BF] truncate font-mono">
-                      {PERSONAL_INFO.shortRole}
+                      {t.hero.shortRole}
                     </span>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 export type SectionId = 'inicio' | 'projetos' | 'competencias' | 'sobre-mim' | 'contato';
 
-export type Language = 'pt' | 'en';
+export type Language = 'pt' | 'en' | 'de';
 
 export type ProjectCategory = 'todos' | 'otimizacao' | 'automacao' | 'analytics';
 

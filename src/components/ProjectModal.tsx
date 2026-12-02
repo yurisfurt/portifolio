@@ -11,6 +11,7 @@ interface ProjectModalProps {
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
   const { t, language } = useLanguage();
+  const tr = (pt: string, en: string, de: string) => (language === 'pt' ? pt : language === 'de' ? de : en);
   const [copied, setCopied] = useState(false);
   const [automationView, setAutomationView] = useState<'apps-script' | 'n8n-gif'>('apps-script');
 
@@ -92,9 +93,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <div className="rounded-xl border border-[#E3DED7] dark:border-[#364C59] overflow-hidden bg-[#F7F5F1] dark:bg-[#1B2933]">
                 <div className="p-3 bg-[#FFFFFF] dark:bg-[#283B47] border-b border-[#E3DED7] dark:border-[#364C59] flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-medium text-[#223747] dark:text-[#F5F2EC]">
-                    {language === 'pt'
-                      ? 'Ecossistema PDCE 2027 · Portal de Inscrições & Central de Dados'
-                      : 'PDCE 2027 Ecosystem · Registration Portal & Data Hub'}
+                    {tr(
+                      'Ecossistema PDCE 2027 · Portal de Inscrições & Central de Dados',
+                      'PDCE 2027 Ecosystem · Registration Portal & Data Hub',
+                      'Ökosystem PDCE 2027 · Anmeldeportal & Datenzentrale'
+                    )}
                   </span>
                   <span className="text-[11px] font-mono text-[#D96B27] dark:text-[#F28C38] font-semibold">
                     Eng. Yuri Furtwaengler
@@ -115,10 +118,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 <div className="rounded-xl border border-[#E3DED7] dark:border-[#364C59] overflow-hidden bg-[#FFFFFF] dark:bg-[#283B47] flex flex-col">
                   <div className="p-3.5 border-b border-[#E3DED7] dark:border-[#364C59] bg-[#F7F5F1] dark:bg-[#1B2933]">
                     <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#D96B27] dark:text-[#F28C38]">
-                      {language === 'pt' ? 'Tópico 01 · Google Apps Script' : 'Topic 01 · Google Apps Script'}
+                      {tr('Tópico 01 · Google Apps Script', 'Topic 01 · Google Apps Script', 'Thema 01 · Google Apps Script')}
                     </span>
                     <h4 className="text-sm font-bold text-[#223747] dark:text-[#F5F2EC] mt-0.5">
-                      {language === 'pt' ? 'Portal de Inscrições PDCE 2027' : 'PDCE 2027 Registration Portal'}
+                      {tr('Portal de Inscrições PDCE 2027', 'PDCE 2027 Registration Portal', 'Anmeldeportal PDCE 2027')}
                     </h4>
                   </div>
 
@@ -133,19 +136,33 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
                   <div className="p-4 space-y-2 text-xs text-[#223747]/85 dark:text-[#F5F2EC]/85 leading-relaxed flex-1">
                     <p>
-                      {language === 'pt'
-                        ? 'Site web desenvolvido integralmente em Google Apps Script para centralizar o fluxo de entrada das escolas e professores no programa.'
-                        : 'Web portal built entirely in Google Apps Script to handle school and teacher enrollment in the program.'}
+                      {tr(
+                        'Site web desenvolvido integralmente em Google Apps Script para centralizar o fluxo de entrada das escolas e professores no programa.',
+                        'Web portal built entirely in Google Apps Script to handle school and teacher enrollment in the program.',
+                        'Vollständig in Google Apps Script entwickeltes Webportal zur Registrierung von Schulen und Lehrkräften im Programm.'
+                      )}
                     </p>
                     <ul className="space-y-1 text-[11px] text-[#5B7382] dark:text-[#9EB3BF]">
                       <li>
-                        • {language === 'pt' ? 'Inscrição online da escola e do professor' : 'Online school & teacher registration'}
+                        • {tr(
+                          'Inscrição online da escola e do professor',
+                          'Online school & teacher registration',
+                          'Online-Anmeldung von Schule und Lehrkraft'
+                        )}
                       </li>
                       <li>
-                        • {language === 'pt' ? 'Download de cola de respostas seguindo regra de preenchimento' : 'Rule-based answer-key cheat sheet download'}
+                        • {tr(
+                          'Download de cola de respostas seguindo regra de preenchimento',
+                          'Rule-based answer-key cheat sheet download',
+                          'Regelbasierter Download der Antwortvorlage'
+                        )}
                       </li>
                       <li>
-                        • {language === 'pt' ? 'Página dedicada para dúvidas dos participantes' : 'Dedicated FAQ / Q&A support page'}
+                        • {tr(
+                          'Página dedicada para dúvidas dos participantes',
+                          'Dedicated FAQ / Q&A support page',
+                          'Eigene Hilfeseite für häufige Fragen (FAQ)'
+                        )}
                       </li>
                     </ul>
                   </div>
@@ -155,10 +172,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                 <div className="rounded-xl border border-[#E3DED7] dark:border-[#364C59] overflow-hidden bg-[#FFFFFF] dark:bg-[#283B47] flex flex-col">
                   <div className="p-3.5 border-b border-[#E3DED7] dark:border-[#364C59] bg-[#F7F5F1] dark:bg-[#1B2933]">
                     <span className="text-[10px] font-mono uppercase tracking-wider font-bold text-[#D96B27] dark:text-[#F28C38]">
-                      {language === 'pt' ? 'Tópico 02 · Painel de Consulta' : 'Topic 02 · Lookup Dashboard'}
+                      {tr('Tópico 02 · Painel de Consulta', 'Topic 02 · Lookup Dashboard', 'Thema 02 · Auswertungs-Dashboard')}
                     </span>
                     <h4 className="text-sm font-bold text-[#223747] dark:text-[#F5F2EC] mt-0.5">
-                      {language === 'pt' ? 'Central de Dados PDCE 2027' : 'PDCE 2027 Data Hub'}
+                      {tr('Central de Dados PDCE 2027', 'PDCE 2027 Data Hub', 'Datenzentrale PDCE 2027')}
                     </h4>
                   </div>
 
@@ -173,19 +190,33 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
                   <div className="p-4 space-y-2 text-xs text-[#223747]/85 dark:text-[#F5F2EC]/85 leading-relaxed flex-1">
                     <p>
-                      {language === 'pt'
-                        ? 'Painel público conectado à planilha oficial da Defesa Civil para consulta rápida de informações cadastrais pelos professores de toda SC.'
-                        : 'Public dashboard linked to Civil Defense’s official spreadsheet so teachers statewide can check registration records.'}
+                      {tr(
+                        'Painel público conectado à planilha oficial da Defesa Civil para consulta rápida de informações cadastrais pelos professores de toda SC.',
+                        'Public dashboard linked to Civil Defense’s official spreadsheet so teachers statewide can check registration records.',
+                        'Öffentliches Dashboard mit Anbindung an die offizielle Zivilschutz-Tabelle zur schnellen Einsicht für Lehrkräfte in ganz SC.'
+                      )}
                     </p>
                     <ul className="space-y-1 text-[11px] text-[#5B7382] dark:text-[#9EB3BF]">
                       <li>
-                        • {language === 'pt' ? 'Consulta de situação da escola e cadastro docente 2027' : '2027 school & teacher registration status lookup'}
+                        • {tr(
+                          'Consulta de situação da escola e cadastro docente 2027',
+                          '2027 school & teacher registration status lookup',
+                          'Abfrage des Schul- und Lehrkräftestatus 2027'
+                        )}
                       </li>
                       <li>
-                        • {language === 'pt' ? 'Filtros por Município, Escola, COREDEC, CRE e COMPDEC' : 'Filtering by Municipality, School, COREDEC, CRE & COMPDEC'}
+                        • {tr(
+                          'Filtros por Município, Escola, COREDEC, CRE e COMPDEC',
+                          'Filtering by Municipality, School, COREDEC, CRE & COMPDEC',
+                          'Filter nach Gemeinde, Schule, COREDEC, CRE & COMPDEC'
+                        )}
                       </li>
                       <li>
-                        • {language === 'pt' ? 'Solução gratuita com recursos já disponíveis ao órgão público' : 'Zero-cost tooling built on existing public resources'}
+                        • {tr(
+                          'Solução gratuita com recursos já disponíveis ao órgão público',
+                          'Zero-cost tooling built on existing public resources',
+                          'Kostenlose Lösung auf Basis vorhandener Behördenwerkzeuge'
+                        )}
                       </li>
                     </ul>
                   </div>
@@ -204,7 +235,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                     {t.projects.benchmarkGraphTitle}
                   </span>
                   <span className="font-mono text-[#0F766E] dark:text-[#2DD4BF] text-[11px] font-bold">
-                    2,49× · 59,8% {language === 'pt' ? 'menos tempo' : 'faster'} (4 proc)
+                    2,49× · 59,8% {tr('menos tempo', 'faster', 'weniger Zeit')} (4 {tr('proc', 'proc', 'Proz')})
                   </span>
                 </div>
                 <div className="p-2 sm:p-4 flex justify-center bg-[#0E1A2A]">
@@ -223,12 +254,18 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <div className="rounded-xl border border-[#E3DED7] dark:border-[#364C59] overflow-hidden bg-[#0E1A2A]">
                 <div className="p-3 bg-[#F7F5F1] dark:bg-[#283B47] border-b border-[#E3DED7] dark:border-[#364C59] flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
                   <span className="font-mono font-medium text-[#223747] dark:text-[#F5F2EC]">
-                    {language === 'pt'
-                      ? 'Parâmetros: Efeito do Número de Processos & TREE (Configurações Medidas)'
-                      : 'Parameters: Process Count Effect & TREE (Measured Configurations)'}
+                    {tr(
+                      'Parâmetros: Efeito do Número de Processos & TREE (Configurações Medidas)',
+                      'Parameters: Process Count Effect & TREE (Measured Configurations)',
+                      'Parameter: Einfluss der Prozessanzahl & TREE (Gemessene Konfigurationen)'
+                    )}
                   </span>
                   <span className="font-mono text-[#D96B27] dark:text-[#F28C38] text-[11px] font-bold">
-                    {language === 'pt' ? 'Blocos 16.384 vs 131.072 · 35/35 Validadas' : 'Blocks 16,384 vs 131,072 · 35/35 Validated'}
+                    {tr(
+                      'Blocos 16.384 vs 131.072 · 35/35 Validadas',
+                      'Blocks 16,384 vs 131,072 · 35/35 Validated',
+                      'Blöcke 16.384 vs. 131.072 · 35/35 validiert'
+                    )}
                   </span>
                 </div>
                 <div className="p-2 sm:p-4 flex justify-center bg-[#0E1A2A]">
@@ -239,9 +276,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   />
                 </div>
                 <div className="px-4 py-2.5 bg-[#F7F5F1] dark:bg-[#283B47] border-t border-[#E3DED7] dark:border-[#364C59] text-xs font-mono text-[#5B7382] dark:text-[#9EB3BF]">
-                  {language === 'pt'
-                    ? 'Ganho = mediana sequencial / mediana da configuração. Comparação entre Divisão fixa e TREE (blocos 16.384 e 131.072).'
-                    : 'Gain = sequential median / configuration median. Comparison between Fixed split and TREE (blocks 16,384 and 131,072).'}
+                  {tr(
+                    'Ganho = mediana sequencial / mediana da configuração. Comparação entre Divisão fixa e TREE (blocos 16.384 e 131.072).',
+                    'Gain = sequential median / configuration median. Comparison between Fixed split and TREE (blocks 16,384 and 131,072).',
+                    'Gewinn = sequenzieller Median / Konfigurations-Median. Vergleich zwischen fester Teilung und TREE (Blöcke 16.384 und 131.072).'
+                  )}
                 </div>
               </div>
 
@@ -268,9 +307,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               <div className="rounded-xl border border-[#E3DED7] dark:border-[#364C59] overflow-hidden bg-[#F7F5F1] dark:bg-[#1B2933]">
                 <div className="p-3 bg-[#FFFFFF] dark:bg-[#283B47] border-b border-[#E3DED7] dark:border-[#364C59] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                   <span className="font-mono font-medium text-[#223747] dark:text-[#F5F2EC]">
-                    {language === 'pt'
-                      ? 'Fluxos Automatizados · Google Apps Script & n8n'
-                      : 'Automated Workflows · Google Apps Script & n8n'}
+                    {tr(
+                      'Fluxos Automatizados · Google Apps Script & n8n',
+                      'Automated Workflows · Google Apps Script & n8n',
+                      'Automatisierte Abläufe · Google Apps Script & n8n'
+                    )}
                   </span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <button
@@ -282,7 +323,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                           : 'bg-[#F7F5F1] dark:bg-[#1B2933] text-[#5B7382] dark:text-[#9EB3BF] hover:text-[#223747] dark:hover:text-[#F5F2EC]'
                       }`}
                     >
-                      {language === 'pt' ? '1. Processo Google Apps Script' : '1. Google Apps Script Flow'}
+                      {tr(
+                        '1. Processo Google Apps Script',
+                        '1. Google Apps Script Flow',
+                        '1. Google Apps Script Prozess'
+                      )}
                     </button>
                     <button
                       type="button"
@@ -293,7 +338,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                           : 'bg-[#F7F5F1] dark:bg-[#1B2933] text-[#5B7382] dark:text-[#9EB3BF] hover:text-[#223747] dark:hover:text-[#F5F2EC]'
                       }`}
                     >
-                      {language === 'pt' ? '2. Pipeline Animado n8n' : '2. n8n Animated Pipeline'}
+                      {tr(
+                        '2. Pipeline Animado n8n',
+                        '2. n8n Animated Pipeline',
+                        '2. Animierte n8n-Pipeline'
+                      )}
                     </button>
                   </div>
                 </div>
@@ -316,12 +365,16 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
                 <div className="px-4 py-2 bg-[#FFFFFF] dark:bg-[#283B47] border-t border-[#E3DED7] dark:border-[#364C59] text-[11px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
                   {automationView === 'apps-script'
-                    ? language === 'pt'
-                      ? 'Processo automatizado da Defesa Civil: Portal de Inscrições → Google Sheets & Apps Script (regras, cola de respostas, dúvidas e e-mails) → Central de Dados 2027.'
-                      : 'Civil Defense automated process: Registration Portal → Google Sheets & Apps Script (validation rules, answer-key cheat sheet, FAQ & emails) → 2027 Data Hub.'
-                    : language === 'pt'
-                    ? 'Execução em n8n conectando Webhooks, tratamento de dados em Python, PostgreSQL e alertas automáticos.'
-                    : 'n8n workflow connecting HTTP Webhooks, Python normalization, PostgreSQL persistence, and automated alerts.'}
+                    ? tr(
+                        'Processo automatizado da Defesa Civil: Portal de Inscrições → Google Sheets & Apps Script (regras, cola de respostas, dúvidas e e-mails) → Central de Dados 2027.',
+                        'Civil Defense automated process: Registration Portal → Google Sheets & Apps Script (validation rules, answer-key cheat sheet, FAQ & emails) → 2027 Data Hub.',
+                        'Automatisierter Zivilschutz-Prozess: Anmeldeportal → Google Sheets & Apps Script (Regeln, Antwortvorlage, FAQ & E-Mails) → Datenzentrale 2027.'
+                      )
+                    : tr(
+                        'Execução em n8n conectando Webhooks, tratamento de dados em Python, PostgreSQL e alertas automáticos.',
+                        'n8n workflow connecting HTTP Webhooks, Python normalization, PostgreSQL persistence, and automated alerts.',
+                        'n8n-Workflow mit HTTP-Webhooks, Python-Datenbereinigung, PostgreSQL-Speicherung und automatischen Benachrichtigungen.'
+                      )}
                 </div>
               </div>
 
@@ -349,7 +402,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                       Google Apps Script · PDCE 2027
                     </span>
                     <span className="text-[10px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
-                      {language === 'pt' ? 'Fluxo Completo' : 'Full Flow'}
+                      {tr('Fluxo Completo', 'Full Flow', 'Vollständiger Ablauf')}
                     </span>
                   </div>
                 </button>
@@ -373,7 +426,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
                   </div>
                   <div className="p-2.5 flex items-center justify-between gap-2">
                     <span className="text-xs font-mono font-semibold text-[#223747] dark:text-[#F5F2EC]">
-                      {language === 'pt' ? 'Pipeline n8n (GIF)' : 'n8n Pipeline (GIF)'}
+                      {tr('Pipeline n8n (GIF)', 'n8n Pipeline (GIF)', 'n8n-Pipeline (GIF)')}
                     </span>
                     <span className="text-[10px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
                       Webhooks & ETL

@@ -108,7 +108,11 @@ interface ScreenBox {
 
 export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
   const { language } = useLanguage();
-  const isPt = language === 'pt';
+  const tr = useCallback(
+    (pt: string, en: string, de: string) => (language === 'pt' ? pt : language === 'de' ? de : en),
+    [language]
+  );
+  const locale = language === 'pt' ? 'pt-BR' : language === 'de' ? 'de-DE' : 'en-US';
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const hitBoxesRef = useRef<ScreenBox[]>([]);
 
@@ -392,9 +396,9 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
     ctx.textAlign = 'center';
 
     const xLabels = [
-      { gx: -1.1, label: isPt ? '1 proc' : '1 proc' },
-      { gx: 0.0, label: isPt ? '2 proc' : '2 proc' },
-      { gx: 1.1, label: isPt ? '4 proc' : '4 proc' },
+      { gx: -1.1, label: tr('1 proc', '1 proc', '1 Proz') },
+      { gx: 0.0, label: tr('2 proc', '2 proc', '2 Proz') },
+      { gx: 1.1, label: tr('4 proc', '4 proc', '4 Proz') },
     ];
     xLabels.forEach((item) => {
       const p = project(item.gx, -1.55, zFloor);
@@ -403,8 +407,8 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
     });
 
     const yLabels = [
-      { gy: -0.95, label: isPt ? 'Sequencial' : 'Sequential', col: '#94A3B8' },
-      { gy: -0.32, label: isPt ? 'Div. Fixa' : 'Fixed Split', col: '#F5B74C' },
+      { gy: -0.95, label: tr('Sequencial', 'Sequential', 'Sequenziell'), col: '#94A3B8' },
+      { gy: -0.32, label: tr('Div. Fixa', 'Fixed Split', 'Feste Teilung'), col: '#F5B74C' },
       { gy: 0.32, label: 'TREE · 131k', col: '#60A5FA' },
       { gy: 0.95, label: 'TREE · 16k', col: '#2DD4BF' },
     ];
@@ -416,7 +420,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
     });
 
     ctx.restore();
-  }, [isPt, selectedKey]);
+  }, [tr, selectedKey]);
 
   useEffect(() => {
     if (!autoRotate || viewMode !== '3d') return;
@@ -496,17 +500,21 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             <div className="flex items-center gap-2 text-[11px] text-[#D96B27] dark:text-[#F28C38] font-mono font-semibold">
               <span>SMART HEURISTIC · 35 RUNS (runs.csv)</span>
               <span>·</span>
-              <span>35/35 {isPt ? 'válidas' : 'valid'}</span>
+              <span>35/35 {tr('válidas', 'valid', 'gültig')}</span>
             </div>
             <h4 className="text-base font-bold text-[#223747] dark:text-[#F5F2EC] mt-0.5">
-              {isPt
-                ? 'Comparativo 3D: Ganho por Estratégia e Processos'
-                : '3D Comparison: Speedup Gain by Strategy & Processes'}
+              {tr(
+                'Comparativo 3D: Ganho por Estratégia e Processos',
+                '3D Comparison: Speedup Gain by Strategy & Processes',
+                '3D-Vergleich: Beschleunigung nach Strategie & Prozessen'
+              )}
             </h4>
             <p className="text-[11px] text-[#5B7382] dark:text-[#9EB3BF] mt-0.5">
-              {isPt
-                ? 'Clique em qualquer coluna 3D ou botão abaixo para ver os resultados reais dos 5 desafios'
-                : 'Click any 3D pillar or config button below to inspect the real 5-trial CSV metrics'}
+              {tr(
+                'Clique em qualquer coluna 3D ou botão abaixo para ver os resultados reais dos 5 desafios',
+                'Click any 3D pillar or config button below to inspect the real 5-trial CSV metrics',
+                'Klicken Sie auf eine 3D-Säule oder Schaltfläche unten für die realen 5-Versuchs-CSV-Daten'
+              )}
             </p>
           </div>
 
@@ -518,21 +526,21 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
                 onClick={() => setPresetAngle('iso')}
                 className="px-2 py-1 rounded hover:bg-[#FFFFFF] dark:hover:bg-[#364C59] text-[#223747] dark:text-[#F5F2EC] transition-colors"
               >
-                {isPt ? 'Vista 3D' : '3D View'}
+                {tr('Vista 3D', '3D View', '3D-Ansicht')}
               </button>
               <button
                 type="button"
                 onClick={() => setPresetAngle('front')}
                 className="px-2 py-1 rounded hover:bg-[#FFFFFF] dark:hover:bg-[#364C59] text-[#5B7382] dark:text-[#9EB3BF] transition-colors"
               >
-                {isPt ? 'Processos' : 'Processes'}
+                {tr('Processos', 'Processes', 'Prozesse')}
               </button>
               <button
                 type="button"
                 onClick={() => setPresetAngle('side')}
                 className="px-2 py-1 rounded hover:bg-[#FFFFFF] dark:hover:bg-[#364C59] text-[#5B7382] dark:text-[#9EB3BF] transition-colors"
               >
-                {isPt ? 'Estratégias' : 'Strategies'}
+                {tr('Estratégias', 'Strategies', 'Strategien')}
               </button>
             </div>
           )}
@@ -542,6 +550,8 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
         <div className="flex flex-wrap items-center gap-1.5">
           {BENCHMARK_SUMMARIES.map((cfg) => {
             const active = cfg.configKey === selectedKey;
+            const cfgShortLabel =
+              language === 'pt' ? cfg.shortLabelPt : language === 'de' ? cfg.shortLabelDe : cfg.shortLabelEn;
             return (
               <button
                 key={cfg.configKey}
@@ -553,7 +563,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
                     : 'bg-[#F7F5F1] dark:bg-[#283B47] text-[#223747] dark:text-[#F5F2EC] border-[#E3DED7] dark:border-[#364C59] hover:border-[#D96B27]'
                 }`}
               >
-                {isPt ? cfg.shortLabelPt : cfg.shortLabelEn} · {cfg.gainVsSeq.toFixed(2).replace('.', ',')}×
+                {cfgShortLabel} · {cfg.gainVsSeq.toFixed(2).replace('.', ',')}×
               </button>
             );
           })}
@@ -578,7 +588,11 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             {/* Top-right Selected Configuration KPI Card */}
             <div className="absolute top-2.5 right-2.5 px-3 py-2 bg-[#FFFFFF]/92 dark:bg-[#1B2933]/92 backdrop-blur-xs rounded-lg border border-[#E3DED7] dark:border-[#364C59] text-right shadow-xs">
               <div className="text-[10px] text-[#5B7382] dark:text-[#9EB3BF] font-mono font-semibold">
-                {isPt ? activeSummary.labelPt : activeSummary.labelEn}
+                {language === 'pt'
+                  ? activeSummary.labelPt
+                  : language === 'de'
+                  ? activeSummary.labelDe
+                  : activeSummary.labelEn}
               </div>
               <div className="flex items-baseline justify-end gap-2 mt-0.5">
                 <span className="text-xl font-extrabold text-[#D96B27] dark:text-[#2DD4BF] font-mono tabular-nums">
@@ -590,12 +604,12 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
               </div>
               <div className="text-[10px] font-mono text-[#5B7382] dark:text-[#9EB3BF] mt-0.5">
                 {activeSummary.method === 'sequential'
-                  ? isPt
-                    ? 'Linha base (1,00×)'
-                    : 'Baseline (1.00×)'
-                  : `${activeSummary.timeSavedPct.toFixed(1).replace('.', ',')}% ${
-                      isPt ? 'menos tempo' : 'faster'
-                    } · ${Math.round(activeSummary.medianEvalPerS / 1000)}k aval/s`}
+                  ? tr('Linha base (1,00×)', 'Baseline (1.00×)', 'Basislinie (1,00×)')
+                  : `${activeSummary.timeSavedPct.toFixed(1).replace('.', ',')}% ${tr(
+                      'menos tempo',
+                      'faster',
+                      'weniger Zeit'
+                    )} · ${Math.round(activeSummary.medianEvalPerS / 1000)}k ${tr('aval/s', 'eval/s', 'Ausw./s')}`}
               </div>
             </div>
 
@@ -608,7 +622,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
                 <span className="w-2.5 h-2.5 rounded-xs bg-[#60A5FA] inline-block" /> TREE 131k
               </span>
               <span className="flex items-center gap-1">
-                <span className="w-2.5 h-2.5 rounded-xs bg-[#F5B74C] inline-block" /> {isPt ? 'Div. Fixa' : 'Fixed'}
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#F5B74C] inline-block" /> {tr('Div. Fixa', 'Fixed', 'Fest')}
               </span>
               <span className="flex items-center gap-1">
                 <span className="w-2.5 h-2.5 rounded-xs bg-[#94A3B8] inline-block" /> Seq (1×)
@@ -621,10 +635,19 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#283B47]">
               <div>
                 <div className="text-[10px] font-mono uppercase tracking-wider text-[#2DD4BF]">
-                  {isPt ? 'Dados Reais · 5 Desafios (runs.csv)' : 'Measured Data · 5 Challenges (runs.csv)'}
+                  {tr(
+                    'Dados Reais · 5 Desafios (runs.csv)',
+                    'Measured Data · 5 Challenges (runs.csv)',
+                    'Gemessene Daten · 5 Versuche (runs.csv)'
+                  )}
                 </div>
                 <div className="text-sm font-bold text-white mt-0.5">
-                  {isPt ? activeSummary.labelPt : activeSummary.labelEn} —{' '}
+                  {language === 'pt'
+                    ? activeSummary.labelPt
+                    : language === 'de'
+                    ? activeSummary.labelDe
+                    : activeSummary.labelEn}{' '}
+                  —{' '}
                   <span className="text-[#2DD4BF] font-mono">
                     {activeSummary.medianElapsedS.toFixed(2).replace('.', ',')} s
                   </span>{' '}
@@ -638,7 +661,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
                 className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-[#1B2933] hover:bg-[#283B47] border border-[#364C59] text-[11px] font-mono text-[#2DD4BF] self-start"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>runs.csv (35 linhas)</span>
+                <span>{tr('runs.csv (35 linhas)', 'runs.csv (35 rows)', 'runs.csv (35 Zeilen)')}</span>
               </a>
             </div>
 
@@ -646,12 +669,12 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
               <table className="w-full text-left font-mono text-[11px] border-collapse">
                 <thead>
                   <tr className="text-[#94A3B8] border-b border-[#283B47]">
-                    <th className="py-1.5 pr-3">{isPt ? 'Desafio' : 'Trial'}</th>
-                    <th className="py-1.5 pr-3">{isPt ? 'Tempo (s)' : 'Elapsed (s)'}</th>
-                    <th className="py-1.5 pr-3">{isPt ? 'Tentativas' : 'Attempts'}</th>
-                    <th className="py-1.5 pr-3">{isPt ? 'Taxa (aval/s)' : 'Rate (eval/s)'}</th>
+                    <th className="py-1.5 pr-3">{tr('Desafio', 'Trial', 'Versuch')}</th>
+                    <th className="py-1.5 pr-3">{tr('Tempo (s)', 'Elapsed (s)', 'Zeit (s)')}</th>
+                    <th className="py-1.5 pr-3">{tr('Tentativas', 'Attempts', 'Versuche')}</th>
+                    <th className="py-1.5 pr-3">{tr('Taxa (aval/s)', 'Rate (eval/s)', 'Rate (Ausw./s)')}</th>
                     <th className="py-1.5 pr-3">Nonce</th>
-                    <th className="py-1.5 text-right">{isPt ? 'Status' : 'Status'}</th>
+                    <th className="py-1.5 text-right">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#283B47]/60">
@@ -666,14 +689,14 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
                           #{run.trial}{' '}
                           {isMedian && (
                             <span className="ml-1 text-[9px] px-1 py-0.5 rounded bg-[#2DD4BF]/20 text-[#2DD4BF]">
-                              {isPt ? 'MEDIANA' : 'MEDIAN'}
+                              {tr('MEDIANA', 'MEDIAN', 'MEDIAN')}
                             </span>
                           )}
                         </td>
                         <td className="py-2 pr-3">{run.elapsedS.toFixed(3).replace('.', ',')} s</td>
-                        <td className="py-2 pr-3">{run.attempts.toLocaleString('pt-BR')}</td>
-                        <td className="py-2 pr-3">{Math.round(run.evaluationsPerS).toLocaleString('pt-BR')}/s</td>
-                        <td className="py-2 pr-3 text-[#94A3B8]">{run.nonce.toLocaleString('pt-BR')}</td>
+                        <td className="py-2 pr-3">{run.attempts.toLocaleString(locale)}</td>
+                        <td className="py-2 pr-3">{Math.round(run.evaluationsPerS).toLocaleString(locale)}/s</td>
+                        <td className="py-2 pr-3 text-[#94A3B8]">{run.nonce.toLocaleString(locale)}</td>
                         <td className="py-2 text-right">
                           <span className="inline-flex items-center gap-1 text-[#2DD4BF]">
                             <CheckCircle2 className="w-3 h-3" />
@@ -689,13 +712,19 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
 
             <div className="pt-2 border-t border-[#283B47] flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-[#94A3B8]">
               <span>
-                {isPt ? 'Referência Sequencial (1 proc):' : 'Sequential Baseline (1 proc):'}{' '}
+                {tr(
+                  'Referência Sequencial (1 proc):',
+                  'Sequential Baseline (1 proc):',
+                  'Sequenzielle Referenz (1 Proz):'
+                )}{' '}
                 <strong className="text-white">{SEQUENTIAL_MEDIAN_S.toFixed(2).replace('.', ',')} s</strong>
               </span>
               <span>
-                {isPt
-                  ? '35/35 buscas validadas · SHA-256 prefixo alvo'
-                  : '35/35 validated searches · SHA-256 prefix target'}
+                {tr(
+                  '35/35 buscas validadas · SHA-256 prefixo alvo',
+                  '35/35 validated searches · SHA-256 prefix target',
+                  '35/35 validierte Läufe · SHA-256 Präfix-Ziel'
+                )}
               </span>
             </div>
           </div>
@@ -711,14 +740,18 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             className="flex items-center gap-1.5 px-3 py-1.5 bg-[#D96B27] hover:bg-[#C25A1A] dark:bg-[#F28C38] dark:hover:bg-[#FF9D4D] text-white dark:text-[#1B2933] text-xs font-bold rounded-lg transition-colors shadow-xs"
           >
             {autoRotate ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            <span>{autoRotate ? (isPt ? 'Pausar giro' : 'Pause orbit') : (isPt ? 'Girar 3D' : 'Orbit 3D')}</span>
+            <span>
+              {autoRotate
+                ? tr('Pausar giro', 'Pause orbit', 'Drehung pausieren')
+                : tr('Girar 3D', 'Orbit 3D', '3D drehen')}
+            </span>
           </button>
 
           <button
             type="button"
             onClick={() => setPresetAngle('iso')}
             className="p-1.5 text-[#5B7382] hover:text-[#223747] dark:text-[#9EB3BF] dark:hover:text-[#F5F2EC] bg-[#F7F5F1] dark:bg-[#283B47] border border-[#E3DED7] dark:border-[#364C59] rounded-lg transition-colors"
-            title={isPt ? 'Resetar ângulo' : 'Reset angle'}
+            title={tr('Resetar ângulo', 'Reset angle', 'Winkel zurücksetzen')}
           >
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
@@ -736,7 +769,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             }`}
           >
             <Box className="w-3.5 h-3.5" />
-            <span>{isPt ? 'Colunas 3D' : '3D Columns'}</span>
+            <span>{tr('Colunas 3D', '3D Columns', '3D-Säulen')}</span>
           </button>
           <button
             type="button"
@@ -748,7 +781,7 @@ export const RastriginSurface3D: React.FC<RastriginSurface3DProps> = () => {
             }`}
           >
             <Table2 className="w-3.5 h-3.5" />
-            <span>{isPt ? 'Desafios (CSV)' : 'Trials (CSV)'}</span>
+            <span>{tr('Desafios (CSV)', 'Trials (CSV)', 'Versuche (CSV)')}</span>
           </button>
         </div>
       </div>

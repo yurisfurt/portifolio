@@ -14,6 +14,10 @@ export interface Translations {
     switchLang: string;
   };
   hero: {
+    portfolioLabel: string;
+    roleTitle: string;
+    shortRole: string;
+    availableTitle: string;
     headline: string;
     subheadline: string;
     ctaProjects: string;
@@ -174,6 +178,10 @@ export const translationsPt: Translations = {
     switchLang: 'Mudar para Inglês'
   },
   hero: {
+    portfolioLabel: 'Portfólio Profissional',
+    roleTitle: 'Engenheiro de Produção | Modelagem de Dados & Automação',
+    shortRole: 'Engenheiro de Produção',
+    availableTitle: 'Disponível para projetos',
     headline: 'Dados que geram soluções.',
     subheadline: 'Engenheiro de Produção especializado em modelagem de dados, otimização matemática e automação de processos. Desenvolvimento de ferramentas práticas que transformam operações e sustentam a tomada de decisão.',
     ctaProjects: 'Ver projetos em destaque',
@@ -642,6 +650,10 @@ export const translationsEn: Translations = {
     switchLang: 'Mudar para Português'
   },
   hero: {
+    portfolioLabel: 'Professional Portfolio',
+    roleTitle: 'Production Engineer | Data Modeling & Automation',
+    shortRole: 'Production Engineer',
+    availableTitle: 'Available for projects',
     headline: 'Data that drives solutions.',
     subheadline: 'Production Engineer specializing in data modeling, mathematical optimization, and process automation. Crafting practical tools that streamline operations and empower confident decision-making.',
     ctaProjects: 'View featured projects',
@@ -1091,6 +1103,476 @@ print(dados.keys())`
       course: 'Technical Degree in Computer Science & Processes',
       institution: 'SENAI',
       description: 'Programming logic, systems architecture, and automation.'
+    }
+  ]
+};
+
+export const translationsDe: Translations = {
+  nav: {
+    inicio: 'Start',
+    projetos: 'Projekte',
+    competencias: 'Kompetenzen',
+    sobreMim: 'Über mich',
+    contato: 'Kontakt',
+    expand: 'Menü ausklappen',
+    collapse: 'Menü einklappen',
+    themeLight: 'Helles Design',
+    themeDark: 'Dunkles Design',
+    switchLang: 'Sprache wechseln'
+  },
+  hero: {
+    portfolioLabel: 'Professionelles Portfolio',
+    roleTitle: 'Wirtschaftsingenieur | Datenmodellierung & Automatisierung',
+    shortRole: 'Wirtschaftsingenieur',
+    availableTitle: 'Verfügbar für Projekte',
+    headline: 'Daten, die Lösungen schaffen.',
+    subheadline: 'Wirtschaftsingenieur (Engenheiro de Produção) mit Schwerpunkt auf Datenmodellierung, mathematischer Optimierung und Prozessautomatisierung. Entwicklung praxisnaher Werkzeuge, die Abläufe verschlanken und fundierte Entscheidungen unterstützen.',
+    ctaProjects: 'Ausgewählte Projekte ansehen',
+    ctaContact: 'Kontakt aufnehmen'
+  },
+  projects: {
+    sectionTitle: 'Ausgewählte Projekte',
+    sectionSubtitle: 'Praxisnahe Lösungen in den Bereichen Datenvisualisierung, rechnergestützte Optimierung und Workflow-Automatisierung.',
+    flagshipBadge: 'Hauptprojekt · Behördliche Datenzentrale',
+    flagshipTitle: 'Datenzentrale — Programm Zivilschutz in der Schule',
+    flagshipSubtitle: 'Landesweites Schul- und Lehrkräfte-Auskunftsportal (SC, Brasilien)',
+    flagshipDescription: 'In Zusammenarbeit mit dem Zivilschutz Santa Catarina entwickeltes Dashboard, mit dem Lehrkräfte aller Schulen des Bundesstaates ihren Schul- und Registrierungsstatus im Programm direkt über die angebundene offizielle Tabelle im Google-Ökosystem kostenlos abfragen können.',
+    flagshipDeveloper: 'Projekt mit technischer Umsetzung durch Ing. Yuri Furtwaengler',
+    flagshipStats: [
+      { label: 'Zielgruppe', value: 'Schulen & Lehrkräfte in SC' },
+      { label: 'Integration', value: 'Offizielle Tabelle + Google' },
+      { label: 'Nachhaltigkeit', value: 'Kostenlose Public-Tooling-Lösung' }
+    ],
+    flagshipExploreBtn: 'Vollständige Fallstudie ansehen',
+    filterAll: 'Alle (3)',
+    filterOptimization: 'Mathematische Optimierung',
+    filterAutomation: 'n8n-Automatisierung',
+    filterAnalytics: 'Datenanalyse & BI',
+    viewProject: 'Details ansehen',
+    technicalStudy: 'Technische Studie',
+    confirmedDeliverable: 'Eigenentwicklung',
+    specDetailsAvailable: 'Technische Spezifikationen verfügbar',
+    modalTitle: 'Technische Fallstudie',
+    overview: 'Überblick',
+    challenge: 'Kontext & Herausforderung',
+    solution: 'Umgesetzte Lösung',
+    methodology: 'Methodik & Arbeitsschritte',
+    techStack: 'Technologien & Methoden',
+    close: 'Schließen',
+    copyCode: 'Code kopieren',
+    codeCopied: 'In die Zwischenablage kopiert',
+    interactive3DTitle: 'Vereinfachter 3D-Explorer · Gemessene CSV-Daten (runs.csv)',
+    interactive3DSubtitle: 'Vergleichen Sie den Beschleunigungsfaktor (×) je Strategie und klicken Sie auf eine 3D-Säule für alle 5 Versuche',
+    interactive3DActive: '35/35 Läufe validiert',
+    benchmarkGraphTitle: 'Smart Heuristic · Arbeit aufteilen. Ergebnis messen.',
+    benchmarkGraphSubtitle: 'Sequenzielle Suche (7,99 s) vs. Verteilte TREE-Suche (3,21 s) · Median aus 5 Versuchen je Konfiguration'
+  },
+  snippets: {
+    sectionTitle: 'Weitere Arbeiten',
+    sectionSubtitle: 'Automatisierungen, nützliche Hilfsprogramme und kompakte Skripte für konkrete operative und analytische Aufgaben.',
+    emptyPhotoNotice: 'Vorschau folgt in Kürze',
+    viewCode: 'Code ansehen',
+    copyCode: 'Code kopieren',
+    copied: 'Kopiert!',
+    languageLabel: 'Sprache',
+    viewDetails: 'Details & Code',
+    hideDetails: 'Zuklappen',
+    statusReady: 'Einsatzbereit & Hocheffizient',
+    previewModalTitle: 'Visueller Nachweis & Quellcode',
+    close: 'Schließen'
+  },
+  otherWorks: {
+    sectionTitle: 'Weitere Arbeiten',
+    sectionSubtitle: 'Automatisierungen, nützliche Hilfsprogramme und kompakte Skripte für konkrete operative und analytische Aufgaben.',
+    viewDetails: 'Details & Code',
+    hideDetails: 'Zuklappen',
+    viewCode: 'Code ansehen',
+    copyCode: 'Code kopieren',
+    copied: 'Kopiert!',
+    statusReady: 'Einsatzbereit & Hocheffizient',
+    previewModalTitle: 'Visueller Nachweis & Quellcode',
+    close: 'Schließen'
+  },
+  rastrigin: {
+    badge: 'Rastrigin-Testfunktion',
+    minimum: 'f(0, 0) = 0 · Globales Minimum',
+    title: 'Simulator für Multimodale Optimierung',
+    instruction: 'Klicken und ziehen Sie mit der Maus, um die 3D-Oberfläche 360° zu drehen',
+    algoMomentum: 'Gradient mit Momentum',
+    algoPso: 'Particle Swarm (PSO)',
+    algoGenetic: 'Genetischer Algorithmus (GA)',
+    rotateHint: 'Drehen: Klicken & ziehen',
+    costLabel: 'Kosten f(x, y)',
+    iterationLabel: 'Iteration',
+    convergenceTitle: 'Konvergenzkurve der Zielfunktion',
+    convergenceSubtitle: 'Verlauf des Zielfunktionswerts bis zum globalen Minimum',
+    play: 'Starten',
+    pause: 'Pause',
+    reset: 'Zurücksetzen',
+    step: 'Schritt',
+    surface3dView: '3D-Oberfläche',
+    convergenceView: 'Konvergenz',
+    minReached: 'Minimum erreicht'
+  },
+  about: {
+    sectionTitle: 'Über mich & Kompetenzen',
+    sectionSubtitle: 'Schwerpunkte auf analytischer Modellierung, rechnergestützter Optimierung und Prozessautomatisierung.',
+    p1: '',
+    p2: 'Praxiserfahrung in der Bereitstellung von Dashboards und Webportalen im Google-Ökosystem (Google Apps Script & Sheets), parallelen Python-Benchmarks sowie ereignisgesteuerten Automatisierungs-Workflows in n8n.',
+    p3: 'Mein Ziel ist es, operative Reibungsverluste zu beseitigen, verteilte Daten klar zu strukturieren und verlässliche Werkzeuge für fundierte Entscheidungen bereitzustellen.',
+    educationTitle: 'Ausbildung & Technisches Fundament',
+    educationSummary: 'Solide Verbindung aus quantitativem Produktionsmanagement und praktischer Systementwicklung.',
+    educationItems: [
+      {
+        course: 'Wirtschaftsingenieurwesen / Produktionstechnik (B.Sc.)',
+        institution: 'Anhanguera Educacional',
+        focus: 'Operations Research, industrielle Prozessgestaltung, quantitative Modellierung und kontinuierliche Verbesserung.'
+      },
+      {
+        course: 'Techniker für Informatik & Prozesse',
+        institution: 'SENAI',
+        focus: 'Programmierlogik, Systemarchitektur, Datenmodellierung und angewandte Automatisierung.'
+      }
+    ],
+    skillsTitle: 'Kernkompetenzen',
+    skillsSubtitle: 'Zentrale Kompetenzfelder, gefestigt durch reale Projekte und rechnergestützte Modellierung.',
+    competencyDomains: [
+      {
+        title: 'Datenanalyse & BI',
+        description: 'Aufbau zentraler Datenplattformen, Management-Dashboards, KPI-Modellierung und Datenaufbereitung für den operativen Einsatz.',
+        items: ['Interaktive Dashboards', 'KPIs & Kennzahlen', 'SQL', 'Datenbereinigung', 'Power BI & Looker Studio']
+      },
+      {
+        title: 'Optimierung & Operations Research',
+        description: 'Metaheuristische und parallele Algorithmen für nichtlineare Suchräume, Prozessabgleich und komplexe Entscheidungsmodelle.',
+        items: ['Genetische Algorithmen (GA)', 'Particle Swarm (PSO)', 'NumPy / SciPy', 'Multimodale Funktionen', 'Python-Modellierung']
+      },
+      {
+        title: 'Automatisierung mit n8n & Google Apps Script',
+        description: 'Orchestrierung ereignisgesteuerter Pipelines in n8n (Webhooks, APIs, PostgreSQL) sowie Webportale und Regel-Workflows in Google Apps Script.',
+        items: ['n8n Workflow Automation', 'Google Apps Script', 'Webhooks & REST APIs', 'Google Sheets & PostgreSQL', 'Python-Skripte']
+      }
+    ],
+    stackLabel: 'Technologien & Werkzeuge',
+    specialtyLabel: 'Schwerpunkt',
+    specialtyValue: 'Wirtschaftsingenieurwesen & Datenanalyse',
+    locationLabel: 'Standort',
+    languagesLabel: 'Sprachen',
+    nativeLevel: 'Portugiesisch (Muttersprache)',
+    intermediateLevel: 'Englisch (Mittelstufe)',
+    status: 'Verfügbar für technische Projekte und neue Herausforderungen'
+  },
+  contact: {
+    sectionTitle: 'Kontakt',
+    sectionSubtitle: 'Direkte Kanäle für Anfragen, technische Zusammenarbeit oder Projekte.',
+    emailLabel: 'E-Mail',
+    phoneLabel: 'Telefon',
+    locationLabel: 'Standort',
+    copyEmail: 'E-Mail kopieren',
+    emailCopied: 'E-Mail kopiert!',
+    socialLabel: 'Berufliche Profile',
+    formTitle: 'Nachricht senden',
+    nameField: 'Name',
+    namePlaceholder: 'Ihr Name',
+    emailField: 'E-Mail',
+    emailPlaceholder: 'ihre.email@beispiel.de',
+    messageField: 'Nachricht',
+    messagePlaceholder: 'Beschreiben Sie Ihr Projekt oder Anliegen...',
+    sendButton: 'Nachricht senden',
+    sendingButton: 'Wird gesendet...',
+    successTitle: 'Nachricht erfolgreich gesendet.',
+    successMessage: 'Vielen Dank für Ihre Kontaktaufnahme! Ich melde mich in Kürze per E-Mail.'
+  },
+  footer: {
+    role: 'Wirtschaftsingenieur | Daten & Automatisierung',
+    backToTop: 'Nach oben ↑'
+  },
+  projectList: [
+    {
+      id: 'defesa-civil-dashboard',
+      title: 'Datenzentrale & Anmeldeportal — PDCE 2027',
+      subtitle: 'Schulabfrage-Hub + Anmeldeportal in Google Apps Script (SC)',
+      category: 'analytics',
+      categoryLabel: 'Datenanalyse & Google Apps Script',
+      featured: true,
+      featuredType: 'dashboard',
+      imageLabel: 'PDCE 2027 Zentrale & Portal',
+      provenance: 'cv_confirmado',
+      provenanceLabel: 'Reales Projekt',
+      summary: 'Ökosystem für den Zivilschutz Santa Catarina, das die Datenzentrale PDCE 2027 (landesweite Abfrage von Schulen und Lehrkräften) mit dem Anmeldeportal PDCE 2027 in Google Apps Script verbindet — inklusive Online-Anmeldung, regelbasiertem Download der Antwortvorlage ("Cola de Respostas") und eigener FAQ-Hilfeseite.',
+      tags: ['Google Apps Script', 'Google Sheets', 'Anmeldeportal', 'Datenzentrale', 'Zivilschutz SC'],
+      specs: [
+        { label: 'Behörde', value: 'Zivilschutz Santa Catarina' },
+        { label: 'Ökosystem', value: 'Datenzentrale 2027 + Anmeldeportal' },
+        { label: 'Plattform', value: 'Google Apps Script & Sheets (Null Kosten)' }
+      ],
+      challenge: 'Landesweite Schul- und Lehrkräfte-Anmeldungen sowie eine schnelle Statusabfrage ermöglichen — inklusive Ausfüllregeln und Hilfestellung ohne teure externe Softwarelizenzen.',
+      solution: 'Vollständige Anbindung der offiziellen Behördentabelle an das Google-Ökosystem: Anmeldeportal in Google Apps Script (Registrierung, regelbasierter Download der Antwortvorlage und FAQ-Seite) direkt verknüpft mit der Datenzentrale 2027.',
+      methodology: [
+        'Anmeldeportal PDCE 2027 in Google Apps Script zur Registrierung von Schulen und teilnehmenden Lehrkräften',
+        'Automatisierter Download der Antwortvorlage nach definierten Validierungsregeln für korrektes Ausfüllen',
+        'Integrierte FAQ-Seite für Rückfragen in derselben kostenfreien Webumgebung der Behörde',
+        'Automatischer Abgleich mit der Haupttabelle und Filterung in der Datenzentrale 2027 nach Gemeinde, Schule, COREDEC, CRE und COMPDEC'
+      ],
+      techStack: ['Google Apps Script', 'Google Sheets', 'Interaktive Dashboards', 'Webportal', 'Kostenfreie Lösung']
+    },
+    {
+      id: 'rastrigin-optimization',
+      title: 'Rechnergestützte Optimierung & Verteilte Suche (TREE)',
+      subtitle: 'Smart Heuristic · 2,49× Speedup & 3D-Parameteranalyse',
+      category: 'otimizacao',
+      categoryLabel: 'Mathematische Optimierung',
+      featured: true,
+      featuredType: 'rastrigin',
+      imageLabel: 'Smart Heuristic · 2,49× Gewinn',
+      provenance: 'cv_confirmado',
+      provenanceLabel: 'Engineering-Benchmark',
+      summary: 'Benchmark verteilter Rechensuche über 35 reale Programmläufe (7 Konfigurationen × 5 Versuche). Die dynamische TREE-Strategie mit 4 Prozessen und Blockgröße 16.384 senkte den Median von 7,99 s (sequenziell) auf 3,21 s — ein 2,49×-Gewinn (59,8 % schneller) gegenüber 1,04× bei fester Teilung.',
+      tags: ['Python', 'Multiprocessing', 'TREE Partitioning', '3D-Benchmark', 'SHA-256-Suche'],
+      specs: [
+        { label: 'Gemessener Gewinn', value: '2,49× (59,8 % weniger Zeit)' },
+        { label: 'Median Seq vs. TREE', value: '7,99 s vs. 3,21 s (~982k Ausw./s)' },
+        { label: 'Validierung (runs.csv)', value: '35/35 Läufe validiert' }
+      ],
+      challenge: 'Bei statischer Bereichsaufteilung enden Worker-Prozesse ungleichmäßig oder durchsuchen ungünstige Bereiche (~6,93 s / 1,15× bei 2 Proz. bzw. 7,68 s / 1,04× bei 4 Proz.), sodass Parallelität verpufft.',
+      solution: 'Dynamische TREE-Blockaufteilung bei Bedarf (Blockgrößen 16.384 und 131.072) hält alle Prozesse gleichmäßig ausgelastet, bis der erste gültige Nonce gefunden ist: 1,77× (2 Proz.) und 2,49× (4 Proz.) bei Blockgröße 16.384.',
+      methodology: [
+        '35 gepaarte Testläufe (5 Versuche × 7 Konfigurationen: sequential, static 2/4p und tree 2/4p × 16k/131k) protokolliert in runs.csv',
+        'Median-Laufzeitvergleich: Sequenziell 7,99 s · Feste Teilung 2p 6,93 s (1,15×) · Feste Teilung 4p 7,68 s (1,04×)',
+        'TREE-Mediane: 2p/131k = 4,76 s (1,68×) · 2p/16k = 4,52 s (1,77×) · 4p/131k = 3,43 s (2,33×) · 4p/16k = 3,21 s (2,49×)',
+        'Gesamtdurchsatz von 982k bis 1,16 Mio. Auswertungen/s bei 100 % validierten Hashes (35/35)'
+      ],
+      techStack: ['Python', 'Multiprocessing', 'TREE Scheduling', 'CSV-Telemetrie', 'Canvas 3D']
+    },
+    {
+      id: 'n8n-automation-pipeline',
+      title: 'Workflow-Automatisierung: n8n & Google Apps Script',
+      subtitle: 'Ereignisgesteuerte Pipelines (n8n) + Portale & Regeln in Google Apps Script',
+      category: 'automacao',
+      categoryLabel: 'Automatisierung mit n8n & Apps Script',
+      featured: true,
+      featuredType: 'n8n',
+      imageLabel: 'n8n & Google Apps Script',
+      provenance: 'cv_confirmado',
+      provenanceLabel: 'Umgesetztes Projekt',
+      summary: 'Entwicklung kompletter Automatisierungen in n8n (Webhooks, Python-Verarbeitung, PostgreSQL, Benachrichtigungen) und Google Apps Script — darunter der Zivilschutz-Workflow (PDCE 2027) mit Anmeldeportal, regelbasiertem Download der Antwortvorlage, FAQ-Seite und automatischer Synchronisation mit Tabelle und Datenzentrale.',
+      tags: ['n8n', 'Google Apps Script', 'Webhooks & APIs', 'Google Sheets', 'PostgreSQL'],
+      specs: [
+        { label: 'Plattformen', value: 'n8n & Google Apps Script' },
+        { label: 'Praxisfall (Apps Script)', value: 'Portal PDCE 2027 + Regel-Download' },
+        { label: 'Integration & Daten', value: 'Webhooks, Sheets, PostgreSQL & Python' }
+      ],
+      challenge: 'Manuelle Bearbeitung von Anmeldungen, Regelprüfungen, Rückfragen und Datenabgleich zwischen Formularen, APIs und Dashboards ohne hohe Infrastrukturkosten eliminieren.',
+      solution: 'Kombination aus ereignisgesteuerten n8n-Pipelines (HTTP-Webhooks, Python-Bereinigung, PostgreSQL-Speicherung und Alarme) sowie serverlosen Automatisierungen in Google Apps Script (Anmeldeportal, regelbasierte Antwortvorlage, FAQ-Seite und automatische E-Mails).',
+      methodology: [
+        'In Google Apps Script (Zivilschutz): Anmeldeportal, regelbasierte Generierung/Download der Antwortvorlage, FAQ-Seite und Live-Abgleich mit Sheets/Datenzentrale',
+        'In n8n: visuelle Workflow-Orchestrierung für HTTP-Webhooks, REST-APIs und automatische Benachrichtigungen',
+        'Validierungs- und Transformationsschichten in Python und JavaScript (Apps Script)',
+        'Strukturierte Datenspeicherung in Google Sheets oder PostgreSQL inklusive Fehlerbehandlung und Protokollierung'
+      ],
+      techStack: ['n8n', 'Google Apps Script', 'Google Sheets', 'Webhooks', 'PostgreSQL', 'Python']
+    }
+  ],
+  otherWorksList: [
+    {
+      id: 'trade-controller',
+      title: 'App Trade Controller — Strategie-Controller',
+      categoryBadge: 'Strategie-Controller · Crypto (Binance) & MT5',
+      badgeVariant: 'secondary',
+      statusLabel: '5 Ansichten · Quant-Labor',
+      isTradeHighlight: true,
+      description: 'Desktop-Anwendung zur Parametrisierung, Simulation und Steuerung von Handelsstrategien für Crypto (Binance) und Aktien/Futures (MT5). Vereint einen modularen Strategiekatalog (S001 bis S021), realistische Spread-/Slippage-/Latenzsimulation, Trade-Historie, Win-Rate-Auswertungen und einen wöchentlichen Scanner mit Backtest ohne Look-ahead.',
+      tags: ['Python', 'Binance & MT5', '21 Strategien (S001–S021)', 'Backtest & Scanner', 'Desktop-GUI'],
+      imageSrc: './assets/aistudio/image_2ac28b9b.png',
+      imageCaption: 'Tab Betrieb — Auswahl von Binance/MT5, Spread-/Slippage-/Latenzsimulation und Echtzeit-Kennzahlen',
+      gallery: [
+        {
+          src: './assets/aistudio/image_2ac28b9b.png',
+          label: '1. Betrieb',
+          caption: 'Tab Betrieb — Bot-Auswahl (Binance/MT5), Strategie S004, Simulationsparameter und Live-Kennzahlen'
+        },
+        {
+          src: './assets/aistudio/image_2a28bf6b.png',
+          label: '2. Strategien',
+          caption: 'Strategie-Labor — Modularer Katalog (Price Action, Stop, Trailing, Gewinn) mit direkter Engine-Auswahl'
+        },
+        {
+          src: './assets/aistudio/image_820967a1.png',
+          label: '3. Verlauf',
+          caption: 'Ausführungshistorie — Konsolidiertes Protokoll von 1.045 Trades mit Asset, Strategie, Kursen, Nettogewinn und Kapital'
+        },
+        {
+          src: './assets/aistudio/image_503110e6.png',
+          label: '4. Berichte',
+          caption: 'Trefferquoten-Berichte — Tabellenvergleich und Win-Rate-Balkendiagramm (%) je Strategie (S004, S012.1, S014, S021)'
+        },
+        {
+          src: './assets/aistudio/image_4e2c4bc1.png',
+          label: '5. Wochen-Scanner',
+          caption: 'Wochen-Scanner — Asset-Ranking nach Score, Backtest-Validierung ohne Look-ahead und automatischer Telegram-Versand'
+        }
+      ],
+      metrics: [
+        { label: 'Märkte & Simulation', value: 'Binance & MT5 · Spread, Slippage & Latenz' },
+        { label: 'Integrierte Module', value: 'Betrieb, Katalog, Verlauf, Berichte & Scanner' },
+        { label: 'Erfasste Datenbasis', value: '1.045 Trades über 21 Strategiefamilien' }
+      ],
+      strategySummary: {
+        title: 'Überblick der entwickelten Strategien (S001–S021)',
+        subtitle: 'Schrittweise Weiterentwicklung der Ein- und Ausstiegsregeln für Gebührenkontrolle, Risikobegrenzung und Trefferquote:',
+        groups: [
+          {
+            name: 'Basis & Reversion',
+            range: 'S001 – S003',
+            summary: 'Einfache Standardabweichung (1 & 1.1), direkte Ableitung (2) und erster Hybrid-Filter aus Abweichung + Ableitung (3) als Referenz.'
+          },
+          {
+            name: 'Hybrid-Benchmarks',
+            range: 'S004 – S005',
+            summary: 'S004 (Abweichung + bestätigte Ableitung) dient als Haupt-Benchmark; 4.1 und 5 verfeinern die Einstiegsselektivität.'
+          },
+          {
+            name: 'Schutz & Nettogewinn',
+            range: 'S006 – S009.1',
+            summary: 'Übergang vom klassischen Stop-Loss zu gebührenbereinigten Ausstiegen anhand des realen Nettogewinns (insbes. 8.1 & 9.1).'
+          },
+          {
+            name: 'Trailing Profit',
+            range: 'S010 – S012.1',
+            summary: 'Nutzt ausgedehnte Kursbewegungen und sichert bei Rücksetzern einen garantierten Mindestgewinn (z. B. S012.1).'
+          },
+          {
+            name: 'Quant-Roadmap & Score',
+            range: 'S013 – S021',
+            summary: 'Volatilitäts-/ATR-Filter, Kerzenbestätigung, Multi-Kriterien-Score (S020) und Backtest-Kalibrierung (S021).'
+          }
+        ]
+      }
+    },
+    {
+      id: 'arbitragem-ciclo-exchanges',
+      title: 'Zyklischer Arbitrage-Simulator zwischen Börsen',
+      categoryBadge: 'Python-Skript · CCXT Multi-Exchange',
+      badgeVariant: 'neutral',
+      statusLabel: 'Hilfsskript',
+      isTradeHighlight: false,
+      description: 'Python-Skript (CCXT), das Kurse und Transfernetzwerke über mehrere Krypto-Börsen hinweg abfragt, um im Zyklus Kauf, Netzwerktransfer zum niedrigsten Tarif und Verkauf zu simulieren — inklusive Telegram-Benachrichtigung.',
+      tags: ['Python', 'CCXT', 'Zyklus-Arbitrage', 'Netzwerkgebühren', 'Telegram'],
+      imageSrc: './assets/aistudio/image_770b08b3.png',
+      imageCaption: 'CCXT-Python-Skript: Netzwerkabfrage über mehrere Börsen und Zyklussimulation mit Telegram-Warnungen',
+      metrics: [
+        { label: 'Zyklus-Logik', value: 'Kauf → Transfer → Verkauf im Zyklus' },
+        { label: 'Abgefragte Börsen', value: 'Binance, KuCoin, Kraken, Bybit, Gate.io...' },
+        { label: 'Netzwerk-Kriterium', value: 'Geringste Gebühr + Telegram-Alarm' }
+      ],
+      codeSnippet: {
+        language: 'python',
+        filename: 'arbitragem_ciclo_ccxt.py',
+        code: `import os
+from dotenv import load_dotenv
+import ccxt
+
+# Prüft gemeinsame Netzwerke und ermittelt die geringsten Transferkosten zwischen Börsen
+def encontrar_melhor_rede_para_transferencia(moeda, ex1, ex2):
+    try:
+        ex1.load_markets()
+        ex2.load_markets()
+        net1 = ex1.currencies[moeda].get("networks", {})
+        net2 = ex2.currencies[moeda].get("networks", {})
+
+        comuns = set(net1.keys()) & set(net2.keys())
+        melhores = []
+        for rede in comuns:
+            fee1 = net1[rede].get("withdrawFee", float('inf'))
+            fee2 = net2[rede].get("withdrawFee", float('inf'))
+            if not net1[rede].get("withdrawEnabled") or not net2[rede].get("depositEnabled"):
+                continue
+            melhores.append((rede, fee1 + fee2))
+        melhores.sort(key=lambda x: x[1])
+        return melhores[0] if melhores else None
+    except Exception as e:
+        print(f"[Erro] encontrar_melhor_rede_para_transferencia: {e}")
+        return None`
+      }
+    },
+    {
+      id: 'conversor-imagens-pdf',
+      title: 'Bildkonverter & PDF-Zusammenführer (Desktop-GUI)',
+      categoryBadge: 'Desktop-GUI · Python-Dienstprogramm',
+      badgeVariant: 'primary',
+      statusLabel: 'Desktop-Tool',
+      description: 'Desktop-Anwendung mit CustomTkinter für schnelle Stapelkonvertierung von Bildern (JPEG, WEBP, PNG mit feiner Qualitäts- und Kompressionssteuerung) sowie integriertem Modul zum Zusammenführen mehrerer PDF-Dateien.',
+      tags: ['Python', 'CustomTkinter', 'Pillow', 'PyPDF', 'Desktop-GUI'],
+      imageSrc: './assets/aistudio/image_6457b4b7.png',
+      imageCaption: 'Oberfläche ConversorImagens v1.0 (Stapel-Bildkonvertierung und PDF-Zusammenführung)',
+      metrics: [
+        { label: 'Unterstützte Formate', value: 'JPEG, WEBP, PNG' },
+        { label: 'Ausgabesteuerung', value: 'Kompression & Qualität (0–100 %)' },
+        { label: 'PDF-Modul', value: 'Sofortiges Zusammenführen' }
+      ],
+      codeSnippet: {
+        language: 'python',
+        filename: 'conversor_imagens_gui.py',
+        code: `import os
+from PIL import Image
+
+def batch_convert(source_folder, output_format="WEBP", quality=90):
+    for root, _, files in os.walk(source_folder):
+        for f in files:
+            if f.lower().endswith(('.png', '.jpg', '.jpeg')):
+                in_path = os.path.join(root, f)
+                out_path = os.path.join(root, f"{os.path.splitext(f)[0]}.{output_format.lower()}")
+                with Image.open(in_path) as img:
+                    img.save(out_path, output_format, quality=quality, optimize=True)`
+      }
+    },
+    {
+      id: 'gov-compras-pipeline',
+      title: 'Erfassung & Prüfung öffentlicher Vergabedaten (compras.gov.br)',
+      categoryBadge: 'ETL-Pipeline · REST-API & Pandas',
+      badgeVariant: 'neutral',
+      statusLabel: 'Daten-Pipeline',
+      description: 'Python-Skript mit Requests und Pandas zur Abfrage der offiziellen Open-Data-API der brasilianischen Bundesbeschaffung (dadosabertos.compras.gov.br), das JSON-Antworten für Materialprüfungen in DataFrames strukturiert.',
+      tags: ['Python', 'Pandas', 'Requests', 'REST-API', 'Open Data'],
+      imageSrc: './assets/aistudio/image_46ca9823.png',
+      imageCaption: 'Python-Skript gov.py bei der Abfrage des Materialmoduls der Bundesbeschaffungs-API',
+      metrics: [
+        { label: 'Offizielle Quelle', value: 'dadosabertos.compras.gov.br' },
+        { label: 'Strukturierung', value: 'Pandas DataFrames' },
+        { label: 'Einsatzbereich', value: 'Material- & Preisprüfung' }
+      ],
+      codeSnippet: {
+        language: 'python',
+        filename: 'gov.py',
+        code: `import requests
+import pandas as pd
+
+url = "https://dadosabertos.compras.gov.br/modulo-material/4_consultarItemMaterial"
+
+response = requests.get(url)
+dados = response.json()
+
+df = pd.DataFrame(dados['resultado'])
+print(df.info())
+print(df.head())
+print(dados.keys())`
+      }
+    }
+  ],
+  get snippetList() {
+    return this.otherWorksList;
+  },
+  skillCategories: [],
+  education: [
+    {
+      course: 'Wirtschaftsingenieurwesen / Produktionstechnik (B.Sc.)',
+      institution: 'Anhanguera Educacional',
+      description: 'Operations Research, Prozessgestaltung und quantitative Modellierung.'
+    },
+    {
+      course: 'Techniker für Informatik & Prozesse',
+      institution: 'SENAI',
+      description: 'Programmierlogik, Systemarchitektur und Automatisierung.'
     }
   ]
 };

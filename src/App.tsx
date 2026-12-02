@@ -110,7 +110,7 @@ function PortfolioContent() {
                   {PERSONAL_INFO.shortName}
                 </span>
                 <span className="block text-[10px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
-                  Engenheiro de Produção
+                  {t.hero.shortRole}
                 </span>
               </div>
             </div>
@@ -136,19 +136,19 @@ function PortfolioContent() {
                   />
                   <div
                     className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#E5A94C] dark:bg-[#E8B665] border-2 border-[#FFFFFF] dark:border-[#283B47]"
-                    title="Disponível para projetos"
+                    title={t.hero.availableTitle}
                   />
                 </div>
 
                 <div className="space-y-1">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-[#D96B27] dark:text-[#F28C38] font-semibold">
-                    Portfólio Profissional
+                    {t.hero.portfolioLabel}
                   </span>
                   <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#223747] dark:text-[#F5F2EC]">
                     {PERSONAL_INFO.name}
                   </h2>
                   <p className="text-xs sm:text-sm font-mono font-medium text-[#223747]/90 dark:text-[#F5F2EC]/90">
-                    {PERSONAL_INFO.role}
+                    {t.hero.roleTitle}
                   </p>
                   <p className="text-[11px] font-mono text-[#5B7382] dark:text-[#9EB3BF]">
                     {PERSONAL_INFO.location}

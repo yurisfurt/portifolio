@@ -23,8 +23,10 @@ export interface BenchmarkConfigSummary {
   chunkSize: number | null;
   labelPt: string;
   labelEn: string;
+  labelDe: string;
   shortLabelPt: string;
   shortLabelEn: string;
+  shortLabelDe: string;
   medianElapsedS: number;
   medianEvalPerS: number;
   gainVsSeq: number;
@@ -96,8 +98,10 @@ const CONFIG_DEFINITIONS: Array<{
   chunkSize: number | null;
   labelPt: string;
   labelEn: string;
+  labelDe: string;
   shortLabelPt: string;
   shortLabelEn: string;
+  shortLabelDe: string;
   isBest?: boolean;
 }> = [
   {
@@ -107,8 +111,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: null,
     labelPt: 'Sequencial · 1 processo',
     labelEn: 'Sequential · 1 process',
+    labelDe: 'Sequenziell · 1 Prozess',
     shortLabelPt: 'Seq (1p)',
     shortLabelEn: 'Seq (1p)',
+    shortLabelDe: 'Seq (1p)',
   },
   {
     configKey: 'static:2:0',
@@ -117,8 +123,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: null,
     labelPt: 'Divisão fixa · 2 processos',
     labelEn: 'Fixed split · 2 processes',
+    labelDe: 'Feste Teilung · 2 Prozesse',
     shortLabelPt: 'Fixa 2p',
     shortLabelEn: 'Fixed 2p',
+    shortLabelDe: 'Fest 2p',
   },
   {
     configKey: 'static:4:0',
@@ -127,8 +135,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: null,
     labelPt: 'Divisão fixa · 4 processos',
     labelEn: 'Fixed split · 4 processes',
+    labelDe: 'Feste Teilung · 4 Prozesse',
     shortLabelPt: 'Fixa 4p',
     shortLabelEn: 'Fixed 4p',
+    shortLabelDe: 'Fest 4p',
   },
   {
     configKey: 'tree:2:131072',
@@ -137,8 +147,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: 131072,
     labelPt: 'TREE · 2 proc · bloco 131.072',
     labelEn: 'TREE · 2 proc · block 131,072',
+    labelDe: 'TREE · 2 Proz · Block 131.072',
     shortLabelPt: 'TREE 2p (131k)',
     shortLabelEn: 'TREE 2p (131k)',
+    shortLabelDe: 'TREE 2p (131k)',
   },
   {
     configKey: 'tree:2:16384',
@@ -147,8 +159,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: 16384,
     labelPt: 'TREE · 2 proc · bloco 16.384',
     labelEn: 'TREE · 2 proc · block 16,384',
+    labelDe: 'TREE · 2 Proz · Block 16.384',
     shortLabelPt: 'TREE 2p (16k)',
     shortLabelEn: 'TREE 2p (16k)',
+    shortLabelDe: 'TREE 2p (16k)',
   },
   {
     configKey: 'tree:4:131072',
@@ -157,8 +171,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: 131072,
     labelPt: 'TREE · 4 proc · bloco 131.072',
     labelEn: 'TREE · 4 proc · block 131,072',
+    labelDe: 'TREE · 4 Proz · Block 131.072',
     shortLabelPt: 'TREE 4p (131k)',
     shortLabelEn: 'TREE 4p (131k)',
+    shortLabelDe: 'TREE 4p (131k)',
   },
   {
     configKey: 'tree:4:16384',
@@ -167,8 +183,10 @@ const CONFIG_DEFINITIONS: Array<{
     chunkSize: 16384,
     labelPt: 'TREE · 4 proc · bloco 16.384',
     labelEn: 'TREE · 4 proc · block 16,384',
+    labelDe: 'TREE · 4 Proz · Block 16.384',
     shortLabelPt: 'TREE 4p (16k)',
     shortLabelEn: 'TREE 4p (16k)',
+    shortLabelDe: 'TREE 4p (16k)',
     isBest: true,
   },
 ];
